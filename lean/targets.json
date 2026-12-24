@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "4cb1c117cc567f283c4e23c53ea86746946f2c650a2e0e25136eddb01479297c",
-      "source": {
-        "revision": "d13752309628606fd119e8d95de71d836f0cdc7c",
-        "path": "README.md",
-        "sha256": "a28f977ac19a0c653e75d0c7bb8342da1ee90e21f39a069dba08024a50cd7667",
-        "authors": [
-          "Daniel Mondot",
-          "Ali Sada",
-          "Chai Wah Wu"
-        ],
-        "locator": "OEIS A381266, revision twenty-seven, lines two through five, twenty-eight values and definition, with offset on line forty-five and extension credit on line forty-seven.",
-        "prior_credit": "Daniel Mondot and Ali Sada introduced the sequence. Mondot supplied details through base eighteen. Chai Wah Wu extended the table from base nineteen through twenty-nine and supplied the search program."
-      },
       "reading": {
         "en": {
           "statement": "Let $n\\ge 2$ be an integer. A positive integer $m$ qualifies if the ordinary base-$n$ expansion of $m(m+1)$ contains every digit $0,1,\\ldots,n-1$ exactly once. Let $a(n)$ be the least such $m$, or $0$ if no such $m$ exists.\n\nFor $n=2,3,\\ldots,29$, the $28$ values of $a(n)$ are listed below in order.\n\n$a(2)=1$  \n$a(3)=0$  \n$a(4)=12$  \n$a(5)=34$  \n$a(6)=134$  \n$a(7)=0$  \n$a(8)=1477$  \n$a(9)=6891$  \n$a(10)=38627$  \n$a(11)=0$  \n$a(12)=891230$  \n$a(13)=4874690$  \n$a(14)=28507439$  \n$a(15)=0$  \n$a(16)=1078575795$  \n$a(17)=7002987575$  \n$a(18)=46916000817$  \n$a(19)=0$  \n$a(20)=2295911609450$  \n$a(21)=16720559375850$  \n$a(22)=124852897365573$  \n$a(23)=0$  \n$a(24)=7468470450367652$  \n$a(25)=59705969514613035$  \n$a(26)=487357094495846175$  \n$a(27)=0$  \n$a(28)=34452261762372201726$  \n$a(29)=297930994005481958694$",
@@ -37,7 +23,45 @@
           "title": "连续正整数之积恰好用遍所有数码的最小起点表",
           "value": "对有解的进制，数表要求给出最小起点。零值则要求排除全部可能的起点。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Index zero represents base two and the last index represents base twenty-nine. A zero entry requires absence of any candidate. Each positive entry must qualify and be at most every other qualifying input.",
+        "correspondence": {
+          "conclusion": "The displayed value in each base equals the least qualifying input, with zero for nonexistence.",
+          "correspondence": "The list from zero through the maximum digit has length equal to the base. Permutation enforces every required occurrence. Reading the digit expansion in reverse order preserves the condition. The input is positive. Index zero represents base two and the last index represents base twenty-nine. A zero entry requires absence of any candidate. Each positive entry must qualify and be at most every other qualifying input.",
+          "definitions": "Use ordinary positional notation without leading zeros. Every digit from zero through the base minus one must appear once. A zero table entry signifies nonexistence.",
+          "hypotheses": "All integer bases from two to twenty-nine inclusive, in increasing order.",
+          "reviewer": "site-review-4tT-cpCBUPZoID62q43CSCjsTxf_gtM6EUB5VIk76Wk",
+          "scope": "Index zero represents base two and the last index represents base twenty-nine. A zero entry requires absence of any candidate. Each positive entry must qualify and be at most every other qualifying input.",
+          "source_statement": "Let $n\\ge 2$ be an integer. A positive integer $m$ qualifies if the ordinary base-$n$ expansion of $m(m+1)$ contains every digit $0,1,\\ldots,n-1$ exactly once. Let $a(n)$ be the least such $m$, or $0$ if no such $m$ exists.\n\nFor $n=2,3,\\ldots,29$, the $28$ values of $a(n)$ are listed below in order.\n\n$a(2)=1$  \n$a(3)=0$  \n$a(4)=12$  \n$a(5)=34$  \n$a(6)=134$  \n$a(7)=0$  \n$a(8)=1477$  \n$a(9)=6891$  \n$a(10)=38627$  \n$a(11)=0$  \n$a(12)=891230$  \n$a(13)=4874690$  \n$a(14)=28507439$  \n$a(15)=0$  \n$a(16)=1078575795$  \n$a(17)=7002987575$  \n$a(18)=46916000817$  \n$a(19)=0$  \n$a(20)=2295911609450$  \n$a(21)=16720559375850$  \n$a(22)=124852897365573$  \n$a(23)=0$  \n$a(24)=7468470450367652$  \n$a(25)=59705969514613035$  \n$a(26)=487357094495846175$  \n$a(27)=0$  \n$a(28)=34452261762372201726$  \n$a(29)=297930994005481958694$"
+        },
+        "dependencies": "Natural numbers, digit expansions, ordered lists, list permutations and comparisons.",
+        "domains": "Use ordinary positional notation without leading zeros. Every digit from zero through the base minus one must appear once. A zero table entry signifies nonexistence.",
+        "evidence": {
+          "audit_sha256": "45b728f52625f8b8af67739fe04a702f63e9a658c257568de2fd6ac5793f779b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c43906aaa1a90b734199e638ec7f87ebb9ddc65b9629c31c8240202fddb6655"
+        },
+        "nonvacuity": "Base two has starting value one, base three has no solution and base four has starting value twelve.",
+        "preparer": "site-publication-d13752309628606fd119e8d95de71d836f0cdc7c",
+        "reviewer": "site-review-4tT-cpCBUPZoID62q43CSCjsTxf_gtM6EUB5VIk76Wk",
+        "source_sha256": "a28f977ac19a0c653e75d0c7bb8342da1ee90e21f39a069dba08024a50cd7667",
+        "target_digest": "4cb1c117cc567f283c4e23c53ea86746946f2c650a2e0e25136eddb01479297c"
+      },
+      "source": {
+        "authors": [
+          "Daniel Mondot",
+          "Ali Sada",
+          "Chai Wah Wu"
+        ],
+        "locator": "OEIS A381266, revision twenty-seven, lines two through five, twenty-eight values and definition, with offset on line forty-five and extension credit on line forty-seven.",
+        "path": "README.md",
+        "prior_credit": "Daniel Mondot and Ali Sada introduced the sequence. Mondot supplied details through base eighteen. Chai Wah Wu extended the table from base nineteen through twenty-nine and supplied the search program.",
+        "revision": "d13752309628606fd119e8d95de71d836f0cdc7c",
+        "sha256": "a28f977ac19a0c653e75d0c7bb8342da1ee90e21f39a069dba08024a50cd7667"
+      },
+      "state": "ready",
+      "target_digest": "4cb1c117cc567f283c4e23c53ea86746946f2c650a2e0e25136eddb01479297c"
     }
   }
 }
