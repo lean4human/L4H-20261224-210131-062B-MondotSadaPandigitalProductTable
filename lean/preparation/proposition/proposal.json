@@ -1,0 +1,137 @@
+{
+  "clauses": [
+    {
+      "excerpt": "positive integer m",
+      "id": "positive",
+      "lean_fragment": "0 < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m*(m+1) is written in base n",
+      "id": "product",
+      "lean_fragment": "Nat.digits n (m * (m + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every single digit",
+      "id": "digits",
+      "lean_fragment": "List.range n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly once",
+      "id": "once",
+      "lean_fragment": "(Nat.digits n (m * (m + 1))).Perm (List.range n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1,0,12,34,134,0,1477,6891,38627,0,891230,4874690,28507439,0,",
+      "id": "first",
+      "lean_fragment": "1,0,12,34,134,0,1477,6891,38627,0,891230,4874690,28507439,0,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1078575795,7002987575,46916000817,0,2295911609450,16720559375850,",
+      "id": "second",
+      "lean_fragment": "1078575795,7002987575,46916000817,0,2295911609450,16720559375850,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "124852897365573,0,7468470450367652,59705969514613035,487357094495846175,0,34452261762372201726,297930994005481958694",
+      "id": "third",
+      "lean_fragment": "124852897365573,0,7468470450367652,59705969514613035,487357094495846175,0,34452261762372201726,297930994005481958694",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "297930994005481958694",
+      "id": "length",
+      "lean_fragment": "allDigitsPrintedValues.length = 28",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1,0,12,34,134,0,1477",
+      "id": "offset",
+      "lean_fragment": "allDigitsLeastOrZero (i.val + 2) (allDigitsPrintedValues.get i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "least positive integer m",
+      "id": "minimum",
+      "lean_fragment": "allDigits n v ∧ ∀ m : ℕ, allDigits n m → v ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "or 0 if no such number exists",
+      "id": "absent",
+      "lean_fragment": "v = 0 ∧ ¬ ∃ m : ℕ, allDigits n m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d13752309628606fd119e8d95de71d836f0cdc7c",
+  "reading": {
+    "en": {
+      "contribution": "The table asks for a minimum in every case with a solution. A zero means that the entire search range is empty of solutions.",
+      "credit": "Daniel Mondot and Ali Sada introduced the sequence. Mondot supplied details through base eighteen. Chai Wah Wu extended the table from base nineteen through twenty-nine and supplied the search program.",
+      "motivation": "The product of one and two uses each binary digit once. How early does this happen in each base through twenty-nine?",
+      "statement": "Let $n\\ge 2$ be an integer. A positive integer $m$ qualifies if the ordinary base-$n$ expansion of $m(m+1)$ contains every digit $0,1,\\ldots,n-1$ exactly once. Let $a(n)$ be the least such $m$, or $0$ if no such $m$ exists.\n\nFor $n=2,3,\\ldots,29$, the $28$ values of $a(n)$ are listed below in order.\n\n$a(2)=1$  \n$a(3)=0$  \n$a(4)=12$  \n$a(5)=34$  \n$a(6)=134$  \n$a(7)=0$  \n$a(8)=1477$  \n$a(9)=6891$  \n$a(10)=38627$  \n$a(11)=0$  \n$a(12)=891230$  \n$a(13)=4874690$  \n$a(14)=28507439$  \n$a(15)=0$  \n$a(16)=1078575795$  \n$a(17)=7002987575$  \n$a(18)=46916000817$  \n$a(19)=0$  \n$a(20)=2295911609450$  \n$a(21)=16720559375850$  \n$a(22)=124852897365573$  \n$a(23)=0$  \n$a(24)=7468470450367652$  \n$a(25)=59705969514613035$  \n$a(26)=487357094495846175$  \n$a(27)=0$  \n$a(28)=34452261762372201726$  \n$a(29)=297930994005481958694$",
+      "title": "Smallest starting values for consecutive products using every digit once"
+    },
+    "zh": {
+      "contribution": "对有解的进制，数表要求给出最小起点。零值则要求排除全部可能的起点。",
+      "credit": "Daniel Mondot 和 Ali Sada 提出了这个数列。Mondot 给出了二至十八进制的明细，Chai Wah Wu 补充了十九至二十九进制的数据和检索程序。",
+      "motivation": "一与二的乘积写成二进制，恰好把两个数码各用一次。从二到二十九的各个进制中，满足条件的最小起点是多少？",
+      "statement": "设 $n\\ge 2$ 为整数。若正整数 $m$ 的乘积 $m(m+1)$ 在通常的 $n$ 进制表示中恰好包含数码 $0,1,\\ldots,n-1$ 各一次，就称 $m$ 合格。记 $a(n)$ 为最小的合格正整数，若不存在则记为 $0$。\n\n从 $n=2$ 到 $n=29$，$a(n)$ 的 $28$ 个值依次如下。\n\n$a(2)=1$  \n$a(3)=0$  \n$a(4)=12$  \n$a(5)=34$  \n$a(6)=134$  \n$a(7)=0$  \n$a(8)=1477$  \n$a(9)=6891$  \n$a(10)=38627$  \n$a(11)=0$  \n$a(12)=891230$  \n$a(13)=4874690$  \n$a(14)=28507439$  \n$a(15)=0$  \n$a(16)=1078575795$  \n$a(17)=7002987575$  \n$a(18)=46916000817$  \n$a(19)=0$  \n$a(20)=2295911609450$  \n$a(21)=16720559375850$  \n$a(22)=124852897365573$  \n$a(23)=0$  \n$a(24)=7468470450367652$  \n$a(25)=59705969514613035$  \n$a(26)=487357094495846175$  \n$a(27)=0$  \n$a(28)=34452261762372201726$  \n$a(29)=297930994005481958694$",
+      "title": "连续正整数之积恰好用遍所有数码的最小起点表"
+    }
+  },
+  "repository": "lean4human/L4H-20261224-210131-062B-MondotSadaPandigitalProductTable",
+  "review_scope": {
+    "boundary_cases": "Index zero represents base two and the last index represents base twenty-nine. A zero entry requires absence of any candidate. Each positive entry must qualify and be at most every other qualifying input.",
+    "correspondence": {
+      "conclusion": "The displayed value in each base equals the least qualifying input, with zero for nonexistence.",
+      "correspondence": "The list from zero through the maximum digit has length equal to the base. Permutation enforces every required occurrence. Reading the digit expansion in reverse order preserves the condition. The input is positive. Index zero represents base two and the last index represents base twenty-nine. A zero entry requires absence of any candidate. Each positive entry must qualify and be at most every other qualifying input.",
+      "definitions": "Use ordinary positional notation without leading zeros. Every digit from zero through the base minus one must appear once. A zero table entry signifies nonexistence.",
+      "hypotheses": "All integer bases from two to twenty-nine inclusive, in increasing order.",
+      "reviewer": "site-review-4tT-cpCBUPZoID62q43CSCjsTxf_gtM6EUB5VIk76Wk",
+      "scope": "Index zero represents base two and the last index represents base twenty-nine. A zero entry requires absence of any candidate. Each positive entry must qualify and be at most every other qualifying input.",
+      "source_statement": "Let $n\\ge 2$ be an integer. A positive integer $m$ qualifies if the ordinary base-$n$ expansion of $m(m+1)$ contains every digit $0,1,\\ldots,n-1$ exactly once. Let $a(n)$ be the least such $m$, or $0$ if no such $m$ exists.\n\nFor $n=2,3,\\ldots,29$, the $28$ values of $a(n)$ are listed below in order.\n\n$a(2)=1$  \n$a(3)=0$  \n$a(4)=12$  \n$a(5)=34$  \n$a(6)=134$  \n$a(7)=0$  \n$a(8)=1477$  \n$a(9)=6891$  \n$a(10)=38627$  \n$a(11)=0$  \n$a(12)=891230$  \n$a(13)=4874690$  \n$a(14)=28507439$  \n$a(15)=0$  \n$a(16)=1078575795$  \n$a(17)=7002987575$  \n$a(18)=46916000817$  \n$a(19)=0$  \n$a(20)=2295911609450$  \n$a(21)=16720559375850$  \n$a(22)=124852897365573$  \n$a(23)=0$  \n$a(24)=7468470450367652$  \n$a(25)=59705969514613035$  \n$a(26)=487357094495846175$  \n$a(27)=0$  \n$a(28)=34452261762372201726$  \n$a(29)=297930994005481958694$"
+    },
+    "dependencies": "Natural numbers, digit expansions, ordered lists, list permutations and comparisons.",
+    "domains": "Use ordinary positional notation without leading zeros. Every digit from zero through the base minus one must appear once. A zero table entry signifies nonexistence.",
+    "nonvacuity": "Base two has starting value one, base three has no solution and base four has starting value twelve.",
+    "preparer": "site-publication-d13752309628606fd119e8d95de71d836f0cdc7c",
+    "reviewer": "site-review-4tT-cpCBUPZoID62q43CSCjsTxf_gtM6EUB5VIk76Wk",
+    "source_sha256": "a28f977ac19a0c653e75d0c7bb8342da1ee90e21f39a069dba08024a50cd7667",
+    "target_digest": "4cb1c117cc567f283c4e23c53ea86746946f2c650a2e0e25136eddb01479297c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Mondot",
+      "Ali Sada",
+      "Chai Wah Wu"
+    ],
+    "locator": "OEIS A381266, revision twenty-seven, lines two through five, twenty-eight values and definition, with offset on line forty-five and extension credit on line forty-seven.",
+    "path": "README.md",
+    "prior_credit": "Daniel Mondot and Ali Sada introduced the sequence. Mondot supplied details through base eighteen. Chai Wah Wu extended the table from base nineteen through twenty-nine and supplied the search program.",
+    "revision": "d13752309628606fd119e8d95de71d836f0cdc7c",
+    "sha256": "a28f977ac19a0c653e75d0c7bb8342da1ee90e21f39a069dba08024a50cd7667"
+  },
+  "source_digest": "a28f977ac19a0c653e75d0c7bb8342da1ee90e21f39a069dba08024a50cd7667",
+  "sources": {
+    "README.md": {
+      "sha256": "a28f977ac19a0c653e75d0c7bb8342da1ee90e21f39a069dba08024a50cd7667"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\n\ndef allDigits (n m : ℕ) : Prop :=\n  0 < m ∧ (Nat.digits n (m * (m + 1))).Perm (List.range n)\n\ndef allDigitsLeastOrZero (n v : ℕ) : Prop :=\n  (v = 0 ∧ ¬ ∃ m : ℕ, allDigits n m) ∨\n  (allDigits n v ∧ ∀ m : ℕ, allDigits n m → v ≤ m)\n\ndef allDigitsPrintedValues : List ℕ :=\n  [1,0,12,34,134,0,1477,6891,38627,0,891230,4874690,28507439,0,\n   1078575795,7002987575,46916000817,0,2295911609450,16720559375850,\n   124852897365573,0,7468470450367652,59705969514613035,487357094495846175,0,34452261762372201726,297930994005481958694]\n\ndef wishpool_target_prop : Prop :=\n  allDigitsPrintedValues.length = 28 ∧ ∀ i : Fin allDigitsPrintedValues.length,\n    allDigitsLeastOrZero (i.val + 2) (allDigitsPrintedValues.get i)\n",
+    "state": "preparing",
+    "target_digest": "4cb1c117cc567f283c4e23c53ea86746946f2c650a2e0e25136eddb01479297c"
+  },
+  "target_id": "proposition"
+}
